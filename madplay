@@ -1,0 +1,12 @@
+#!/bin/bash
+
+audio_file=""
+for arg in "$@"; do
+    if [[ ! "$arg" =~ ^- ]]; then
+        audio_file="$arg"
+    fi
+done
+
+cmd=(ffplay -nodisp -autoexit "$audio_file")
+echo -e "\e[33mRedirecting madplay to: ${cmd[*]}\e[0m"
+exec "${cmd[@]}"
